@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Losowanie zwyciezcow lig na podstawie wag prawdopodobienstwa.">
+  <title>Losowalnia zwyciezcow</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">L</span>
+        <div>
+          <h1>Losowalnia</h1>
+          <p>Losowanie zwyciezcow lig na podstawie wag</p>
+        </div>
+      </div>
+      <button id="rerollButton" class="button button-secondary" type="button" hidden>
+        Losuj ponownie
+      </button>
+    </header>
+
+    <section id="uploadView" class="upload-view" aria-labelledby="uploadTitle">
+      <div class="upload-card">
+        <div class="upload-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" role="img">
+            <path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"></path>
+          </svg>
+        </div>
+        <h2 id="uploadTitle">Wczytaj dane lig</h2>
+        <p>Wybierz plik JSON z listą drużyn i ich wagami prawdopodobieństwa.</p>
+        <label class="button button-primary" for="jsonFile">
+          Wczytaj JSON
+        </label>
+        <input id="jsonFile" class="file-input" type="file" accept=".json,application/json">
+      </div>
+      <div id="errorMessage" class="error-message" role="alert" hidden></div>
+    </section>
+
+    <section id="resultsView" class="results-view" hidden aria-live="polite">
+      <div class="results-heading">
+        <div>
+          <p class="eyebrow">Wyniki losowania</p>
+          <h2 id="resultsTitle">Wykryte ligi</h2>
+        </div>
+        <label class="button button-primary" for="jsonFile">
+          Wczytaj nowy JSON
+        </label>
+      </div>
+      <div id="leagueGrid" class="league-grid"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

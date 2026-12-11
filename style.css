@@ -1,0 +1,382 @@
+:root {
+  color-scheme: dark;
+  --bg: #0b0d12;
+  --surface: #131720;
+  --surface-strong: #191d28;
+  --border: #272c3a;
+  --text: #f4f6fb;
+  --muted: #a0a7b7;
+  --accent: #7c8cff;
+  --accent-hover: #8f9cff;
+  --winner: #b9c1ff;
+  --success-bg: #20263f;
+  --danger: #ff8c91;
+  --danger-bg: #32191d;
+  --radius: 16px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 15% 0%, rgba(124, 140, 255, 0.08), transparent 28rem),
+    var(--bg);
+  color: var(--text);
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app-shell {
+  width: min(1120px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 28px 0 48px;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 64px;
+  margin-bottom: 28px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-mark {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--accent);
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.brand h1,
+.brand p,
+.upload-card h2,
+.upload-card p,
+.results-heading h2 {
+  margin: 0;
+}
+
+.brand h1 {
+  font-size: 18px;
+  letter-spacing: -0.02em;
+}
+
+.brand p {
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.button {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: transform 160ms ease, background 160ms ease, border-color 160ms ease;
+}
+
+.button:hover {
+  transform: translateY(-1px);
+}
+
+.button:focus-visible,
+.file-input:focus-visible + .button {
+  outline: 3px solid rgba(124, 140, 255, 0.35);
+  outline-offset: 3px;
+}
+
+.button-primary {
+  background: var(--accent);
+  color: #090b12;
+}
+
+.button-primary:hover {
+  background: var(--accent-hover);
+}
+
+.button-secondary {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.button-secondary:hover {
+  border-color: #3a4154;
+  background: var(--surface-strong);
+}
+
+.file-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.upload-view {
+  display: grid;
+  min-height: calc(100vh - 180px);
+  place-content: center;
+  justify-items: center;
+}
+
+.upload-card {
+  width: min(520px, 100%);
+  padding: 48px 32px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: rgba(19, 23, 32, 0.92);
+  text-align: center;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.22);
+}
+
+.upload-icon {
+  display: grid;
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 20px;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface-strong);
+  color: var(--accent);
+}
+
+.upload-icon svg {
+  width: 26px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.upload-card h2 {
+  font-size: 24px;
+  letter-spacing: -0.03em;
+}
+
+.upload-card p {
+  max-width: 390px;
+  margin: 10px auto 24px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.error-message {
+  width: min(520px, 100%);
+  margin-top: 12px;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 140, 145, 0.25);
+  border-radius: 10px;
+  background: var(--danger-bg);
+  color: var(--danger);
+  font-size: 14px;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.results-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.eyebrow {
+  margin: 0 0 5px;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.results-heading h2 {
+  font-size: 24px;
+  letter-spacing: -0.03em;
+}
+
+.league-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: 16px;
+}
+
+.league-card {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  animation: card-in 280ms ease both;
+}
+
+.league-card-header {
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.league-name {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.winner-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.winner-name {
+  color: var(--winner);
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-align: right;
+}
+
+.participant-list {
+  margin: 0;
+  padding: 8px 20px 12px;
+  list-style: none;
+}
+
+.participant {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  border-bottom: 1px solid rgba(39, 44, 58, 0.72);
+}
+
+.participant:last-child {
+  border-bottom: 0;
+}
+
+.participant-name {
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.participant.is-winner .participant-name {
+  color: var(--winner);
+}
+
+.participant-stats {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.weight {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.probability {
+  display: block;
+  margin-top: 3px;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 640px) {
+  .app-shell {
+    width: min(100% - 24px, 1120px);
+    padding-top: 16px;
+  }
+
+  .app-header {
+    align-items: flex-start;
+    margin-bottom: 16px;
+  }
+
+  .brand p {
+    display: none;
+  }
+
+  .app-header .button-secondary {
+    min-height: 40px;
+  }
+
+  .upload-view {
+    min-height: calc(100vh - 120px);
+  }
+
+  .upload-card {
+    padding: 40px 20px;
+  }
+
+  .results-heading {
+    align-items: center;
+  }
+
+  .results-heading h2 {
+    font-size: 20px;
+  }
+
+  .results-heading .button {
+    min-height: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

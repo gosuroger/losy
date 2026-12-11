@@ -1,0 +1,27 @@
+{
+  "teams": [
+    {
+      "name": "Real Madrid",
+      "probability": 100,
+      "leagues": [
+        "La Liga"
+      ]
+    },
+    {
+      "name": "Barcelona",
+      "probability": 1,
+      "leagues": [
+        "La Liga",
+        "Champions League"
+      ]
+    },
+    {
+      "name": "Bayern Munich",
+      "probability": 1,
+      "leagues": [
+        "Bundesliga",
+        "Champions League"
+      ]
+    }
+  ]
+}
