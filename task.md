@@ -55,7 +55,7 @@ Przykładowa struktura:
 Każda drużyna posiada trzy właściwości:
 
 - name – nazwa drużyny.
-- probability – dodatnia liczba całkowita określająca wagę losowania.
+- probability – nieujemna liczba całkowita określająca wagę losowania.
 - leagues – tablica nazw lig, w których uczestniczy drużyna.
 
 Nie dodawaj identyfikatorów drużyn. Nie są potrzebne.
@@ -65,6 +65,7 @@ Nie dodawaj identyfikatorów drużyn. Nie są potrzebne.
 Wartość probability oznacza wagę losowania, a nie bezpośrednią wartość procentową.
 
 Im większa waga, tym większa szansa drużyny na zwycięstwo.
+Waga 0 wyklucza drużynę z losowania. Jeśli wszystkie drużyny w lidze mają wagę 0, liga jest wyświetlana bez zwycięzcy, a szansa każdej drużyny wynosi 0%.
 
 Przykład:
 
@@ -242,12 +243,11 @@ Sprawdzaj:
 - Czy tablica teams zawiera przynajmniej jedną drużynę.
 - Czy każda drużyna jest poprawnym obiektem.
 - Czy każda drużyna posiada niepustą nazwę name.
-- Czy probability jest dodatnią liczbą całkowitą.
+- Czy probability jest nieujemną liczbą całkowitą.
 - Czy leagues jest niepustą tablicą niepustych ciągów znaków.
 - Czy wszystkie wymagane pola mają odpowiednie typy.
 
 Nie akceptuj:
-- Wag równych zero.
 - Wag ujemnych.
 - Wag będących liczbami zmiennoprzecinkowymi.
 - Brakujących nazw drużyn.

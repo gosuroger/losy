@@ -77,8 +77,8 @@ function validateData(data) {
       throw new Error(`Drużyna ${position} musi mieć niepustą nazwę "name".`);
     }
 
-    if (!Number.isSafeInteger(team.probability) || team.probability <= 0) {
-      throw new Error(`Drużyna "${team.name}" musi mieć dodatnią liczbę całkowitą jako "probability".`);
+    if (!Number.isSafeInteger(team.probability) || team.probability < 0) {
+      throw new Error(`Drużyna "${team.name}" musi mieć nieujemną liczbę całkowitą jako "probability".`);
     }
 
     if (!Array.isArray(team.leagues) || team.leagues.length === 0) {
@@ -120,17 +120,27 @@ function detectLeagues(teams) {
 
 function weightedRandomWinner(participants) {
   const totalWeight = participants.reduce((sum, team) => sum + team.probability, 0);
+  if (totalWeight === 0) {
+    return null;
+  }
+
   const randomValue = Math.random() * totalWeight;
   let cumulativeWeight = 0;
+  let lastEligibleTeam = null;
 
   for (const team of participants) {
+    if (team.probability === 0) {
+      continue;
+    }
+
+    lastEligibleTeam = team;
     cumulativeWeight += team.probability;
     if (randomValue < cumulativeWeight) {
       return team;
     }
   }
 
-  return participants[participants.length - 1];
+  return lastEligibleTeam;
 }
 
 function drawAllLeagues() {
@@ -173,7 +183,7 @@ function createLeagueCard(leagueName, participants, winner) {
 
   const winnerName = document.createElement("strong");
   winnerName.className = "winner-name";
-  winnerName.textContent = winner.name;
+  winnerName.textContent = winner ? winner.name : "Brak — wszystkie wagi wynoszą 0";
 
   winnerRow.append(winnerLabel, winnerName);
   header.append(name, winnerRow);
@@ -201,7 +211,8 @@ function createLeagueCard(leagueName, participants, winner) {
 
     const probability = document.createElement("span");
     probability.className = "probability";
-    probability.textContent = `${((team.probability / totalWeight) * 100).toFixed(2)}%`;
+    const chance = totalWeight === 0 ? 0 : (team.probability / totalWeight) * 100;
+    probability.textContent = `${chance.toFixed(2)}%`;
 
     stats.append(weight, probability);
     item.append(teamName, stats);
