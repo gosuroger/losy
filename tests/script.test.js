@@ -87,7 +87,7 @@ test("losowanie pomija zerowe wagi, także przy granicach przedziałów", () => 
   assert.equal(context.weightedRandomWinner([teams[0], teams[2]]), null);
 });
 
-test("wczytanie i ponowne losowanie zachowuje ligi, wagi i szanse", async () => {
+test("wyniki są alfabetyczne i pokazują tylko zwycięzcę oraz jego szansę, także po ponownym losowaniu", async () => {
   let random = 0;
   const { elements } = createApp(() => random);
   const input = elements.get("jsonFile");
@@ -95,27 +95,35 @@ test("wczytanie i ponowne losowanie zachowuje ligi, wagi i szanse", async () => 
     text: async () => JSON.stringify({
       teams: [
         { name: "Zero", probability: 0, leagues: ["Mieszana", "Zerowa"] },
-        { name: "A", probability: 1, leagues: ["Mieszana"] },
-        { name: "B", probability: 3, leagues: ["Mieszana"] }
+        { name: "A", probability: 1, leagues: ["Żółta", "Mieszana", "Łódź", "Alfa", " Alfa"] },
+        { name: "B", probability: 3, leagues: ["Żółta", "Mieszana", "Łódź", "Alfa", " Alfa"] }
       ]
     })
   };
   await input.listeners.change({ target: { files: [file], value: "plik.json" } });
 
   const grid = elements.get("leagueGrid");
-  assert.equal(grid.children.length, 2);
+  assert.equal(grid.children.length, 6);
   assert.equal(elements.get("resultsView").hidden, false);
-  assert.equal(findByClass(grid.children[0], "winner-name").textContent, "A");
-  const participants = findByClass(grid.children[0], "participant-list").children;
-  assert.deepEqual(participants.map((item) => findByClass(item, "probability").textContent), ["0.00%", "25.00%", "75.00%"]);
-  assert.equal(findByClass(grid.children[1], "winner-name").textContent, "Brak — wszystkie wagi wynoszą 0");
-  assert.equal(findByClass(grid.children[1], "probability").textContent, "0.00%");
-  assert.ok(!findByClass(grid.children[1], "is-winner"));
+  const leagueNames = () => grid.children.map((card) => findByClass(card, "league-name").textContent);
+  const card = (name) => grid.children.find((item) => findByClass(item, "league-name").textContent === name);
+  const expectedOrder = [" Alfa", "Alfa", "Łódź", "Mieszana", "Zerowa", "Żółta"];
+  assert.deepEqual(leagueNames(), expectedOrder);
+  assert.equal(findByClass(card("Mieszana"), "winner-name").textContent, "A");
+  assert.equal(findByClass(card("Mieszana"), "probability").textContent, "Prawdopodobieństwo wygranej: 25.00%");
+  assert.equal(card("Mieszana").children.length, 1);
+  assert.deepEqual(card("Mieszana").children[0].children.map((child) => child.className), ["league-name", "winner-row", "probability"]);
+  assert.deepEqual(findByClass(card("Mieszana"), "winner-row").children.map((child) => child.textContent), ["Zwycięzca:", "A"]);
+  assert.equal(findByClass(card("Mieszana"), "participant-list"), null);
+  assert.equal(findByClass(card("Mieszana"), "weight"), null);
+  assert.equal(findByClass(card("Zerowa"), "winner-name").textContent, "Brak — wszystkie wagi wynoszą 0");
+  assert.equal(findByClass(card("Zerowa"), "probability"), null);
 
   random = 0.5;
   elements.get("rerollButton").listeners.click();
-  assert.equal(findByClass(grid.children[0], "winner-name").textContent, "B");
-  assert.equal(findByClass(grid.children[1], "winner-name").textContent, "Brak — wszystkie wagi wynoszą 0");
-  const rerolled = findByClass(grid.children[0], "participant-list").children;
-  assert.deepEqual(rerolled.map((item) => findByClass(item, "probability").textContent), ["0.00%", "25.00%", "75.00%"]);
+  assert.deepEqual(leagueNames(), expectedOrder);
+  assert.equal(findByClass(card("Mieszana"), "winner-name").textContent, "B");
+  assert.equal(findByClass(card("Mieszana"), "probability").textContent, "Prawdopodobieństwo wygranej: 75.00%");
+  assert.equal(findByClass(card("Zerowa"), "winner-name").textContent, "Brak — wszystkie wagi wynoszą 0");
+  assert.equal(findByClass(card("Zerowa"), "probability"), null);
 });

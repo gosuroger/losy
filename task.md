@@ -181,33 +181,27 @@ Dane mają być przetwarzane wyłącznie lokalnie.
 
 ## 8. Prezentacja wyników
 
-Po wczytaniu poprawnego JSON-a wyświetl wyniki w osobnych kartach dla każdej ligi.
+Po wczytaniu poprawnego JSON-a wyświetl wyniki w osobnych kartach dla każdej ligi, w kolejności alfabetycznej według polskich zasad sortowania.
 
 Każda karta powinna zawierać:
 
 - Nazwę ligi.
 - Nazwę zwycięskiej drużyny, wyraźnie wyróżnioną.
-- Listę wszystkich drużyn uczestniczących w danej lidze.
-- Wagą każdej drużyny.
-- Procentowe prawdopodobieństwo wygranej każdej drużyny.
+- Procentowe prawdopodobieństwo wygranej zwycięskiej drużyny.
+
+Nie pokazuj pozostałych uczestników ani ich wag i prawdopodobieństw. Jeśli wszystkie wagi w lidze wynoszą zero, pokaż informację o braku zwycięzcy, bez wartości prawdopodobieństwa zwycięzcy.
 
 Przykładowy wygląd danych:
-
-LA LIGA
-
-Zwycięzca: Barcelona
-
-Uczestnicy:
-- Real Madrid – waga 1 – 33,33%
-- Barcelona – waga 2 – 66,67%
 
 CHAMPIONS LEAGUE
 
 Zwycięzca: Bayern Munich
+Prawdopodobieństwo wygranej: 71,43%
 
-Uczestnicy:
-- Barcelona – waga 2 – 28,57%
-- Bayern Munich – waga 5 – 71,43%
+LA LIGA
+
+Zwycięzca: Barcelona
+Prawdopodobieństwo wygranej: 66,67%
 
 Wartości procentowe powinny być czytelnie formatowane, najlepiej do dwóch miejsc po przecinku.
 

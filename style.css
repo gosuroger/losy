@@ -238,7 +238,6 @@ body {
 
 .league-card-header {
   padding: 18px 20px;
-  border-bottom: 1px solid var(--border);
 }
 
 .league-name {
@@ -247,7 +246,8 @@ body {
   font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.08em;
-  text-transform: uppercase;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 .winner-row {
@@ -266,54 +266,14 @@ body {
   font-weight: 800;
   letter-spacing: -0.02em;
   text-align: right;
-}
-
-.participant-list {
-  margin: 0;
-  padding: 8px 20px 12px;
-  list-style: none;
-}
-
-.participant {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 12px;
-  min-height: 52px;
-  border-bottom: 1px solid rgba(39, 44, 58, 0.72);
-}
-
-.participant:last-child {
-  border-bottom: 0;
-}
-
-.participant-name {
   overflow-wrap: anywhere;
-  font-size: 14px;
-  font-weight: 700;
-}
-
-.participant.is-winner .participant-name {
-  color: var(--winner);
-}
-
-.participant-stats {
-  text-align: right;
-  white-space: nowrap;
-}
-
-.weight {
-  display: block;
-  color: var(--muted);
-  font-size: 12px;
 }
 
 .probability {
   display: block;
-  margin-top: 3px;
-  color: var(--text);
+  margin-top: 12px;
+  color: var(--muted);
   font-size: 13px;
-  font-weight: 800;
 }
 
 @keyframes card-in {

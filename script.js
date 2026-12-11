@@ -150,7 +150,11 @@ function drawAllLeagues() {
 
   leagueGrid.replaceChildren();
 
-  for (const [leagueName, participants] of leaguesInMemory) {
+  const sortedLeagues = [...leaguesInMemory].sort(([first], [second]) =>
+    first.localeCompare(second, "pl")
+  );
+
+  for (const [leagueName, participants] of sortedLeagues) {
     const winner = weightedRandomWinner(participants);
     leagueGrid.append(createLeagueCard(leagueName, participants, winner));
   }
@@ -188,38 +192,15 @@ function createLeagueCard(leagueName, participants, winner) {
   winnerRow.append(winnerLabel, winnerName);
   header.append(name, winnerRow);
 
-  const participantList = document.createElement("ul");
-  participantList.className = "participant-list";
-
-  participants.forEach((team) => {
-    const item = document.createElement("li");
-    item.className = "participant";
-    if (team === winner) {
-      item.classList.add("is-winner");
-    }
-
-    const teamName = document.createElement("span");
-    teamName.className = "participant-name";
-    teamName.textContent = team.name;
-
-    const stats = document.createElement("span");
-    stats.className = "participant-stats";
-
-    const weight = document.createElement("span");
-    weight.className = "weight";
-    weight.textContent = `waga ${team.probability}`;
-
+  if (winner) {
     const probability = document.createElement("span");
     probability.className = "probability";
-    const chance = totalWeight === 0 ? 0 : (team.probability / totalWeight) * 100;
-    probability.textContent = `${chance.toFixed(2)}%`;
+    const chance = (winner.probability / totalWeight) * 100;
+    probability.textContent = `Prawdopodobieństwo wygranej: ${chance.toFixed(2)}%`;
+    header.append(probability);
+  }
 
-    stats.append(weight, probability);
-    item.append(teamName, stats);
-    participantList.append(item);
-  });
-
-  card.append(header, participantList);
+  card.append(header);
   return card;
 }
 
